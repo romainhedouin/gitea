@@ -48,3 +48,10 @@ func TestNaturalSortLess(t *testing.T) {
 	testLess("00", "1")
 	testLess("0", "00") // equal value, fewer leading zeros sorts first
 }
+
+func BenchmarkNaturalSortCompare(b *testing.B) {
+	names := []string{"file10.txt", "file2.txt", "README.md", "v1.02.3", "v1.2.03", "dir-12", "dir-9", "0.txt"}
+	for i := 0; b.Loop(); i++ {
+		NaturalSortCompare(names[i%len(names)], names[(i+3)%len(names)])
+	}
+}
